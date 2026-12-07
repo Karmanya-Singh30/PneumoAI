@@ -9,9 +9,11 @@ app = Flask(__name__)
 # This is the magic line that allows your HTML file to talk to this Python file
 CORS(app) 
 
-# Load the saved model and scaler
-rf_model = joblib.load('pneumo_rf_model.pkl')
-scaler = joblib.load('pneumo_scaler.pkl')
+# Load the saved model and scaler from models/ next to this file,
+# so the app starts from any working directory.
+MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models')
+rf_model = joblib.load(os.path.join(MODEL_DIR, 'pneumo_rf_model.pkl'))
+scaler = joblib.load(os.path.join(MODEL_DIR, 'pneumo_scaler.pkl'))
 BEST_THRESHOLD = 0.30
 
 # Your exact feature extraction function

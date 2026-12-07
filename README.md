@@ -37,6 +37,19 @@ The system processes respiratory audio recordings, extracts acoustic features, a
 | Accuracy | 95.94% |
 | Macro F1 Score | 82.05% |
 
+## Run locally
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python app.py          # starts the API on http://127.0.0.1:5000
+```
+
+Then open `templates/lung-sound-classifier.html` in a browser and upload a `.wav` lung-sound recording. The page sends it to `http://127.0.0.1:5000/predict`. The model and scaler are loaded from `models/`, so the server can be started from any folder.
+
+This is a Flask + scikit-learn server, so it needs a Python host to run; it cannot be served from GitHub Pages. It is a research prototype, not a medical device.
+
 ## Screenshots
 
 ### Home Page
